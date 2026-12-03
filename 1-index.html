@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aymon | أيمون — اتعلم إنجليزي صح</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#1a2233; --card2:#222c42; --accent:#f5b301; --accent2:#4cc9f0;
+    --good:#2ecc71; --bad:#e74c3c; --text:#f2f4f8; --muted:#9aa5b8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:linear-gradient(160deg,#0f1420,#16203a 60%,#0f1420); color:var(--text); min-height:100vh;}
+  .wrap{max-width:560px; margin:0 auto; padding:16px 16px 48px;}
+  header{text-align:center; padding:24px 0 8px;}
+  h1{font-size:52px; margin:0; letter-spacing:2px; color:var(--accent); direction:ltr;}
+  h1 .dot{color:var(--accent2);}
+  .tag{color:var(--muted); font-size:15px; margin-top:4px;}
+  .card{background:var(--card); border:1px solid #2a3550; border-radius:18px; padding:20px; margin-top:16px; box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .btn{display:block; width:100%; border:0; border-radius:14px; padding:16px; font-size:18px; font-weight:700; cursor:pointer; margin-top:12px; transition:transform .05s, opacity .2s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--accent); color:#1a1a1a;}
+  .btn-ghost{background:var(--card2); color:var(--text); border:1px solid #33405e;}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .levels{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+  .lvl{background:var(--card2); border:1px solid #33405e; border-radius:14px; padding:14px; cursor:pointer; text-align:center;}
+  .lvl.locked{opacity:.4; cursor:not-allowed;}
+  .lvl .name{font-weight:700; font-size:15px;}
+  .lvl .sub{color:var(--muted); font-size:12px; margin-top:4px;}
+  .lvl .stars{color:var(--accent); font-size:13px; margin-top:6px; min-height:16px;}
+  .qtext{font-size:22px; font-weight:700; text-align:center; padding:14px 6px; line-height:1.7;}
+  .qtext .en{direction:ltr; display:inline-block; color:var(--accent2);}
+  .opts{display:grid; gap:10px; margin-top:14px;}
+  .opt{background:var(--card2); border:2px solid #33405e; color:var(--text); border-radius:12px; padding:14px 16px; font-size:17px; text-align:center; cursor:pointer;}
+  .opt.correct{border-color:var(--good); background:rgba(46,204,113,.15);}
+  .opt.wrong{border-color:var(--bad); background:rgba(231,76,60,.15);}
+  .opt:disabled{cursor:default;}
+  .feedback{text-align:center; min-height:28px; font-size:16px; font-weight:700; margin-top:12px;}
+  .feedback.good{color:var(--good);}
+  .feedback.bad{color:var(--bad);}
+  .bar{height:8px; background:#0b0f1a; border-radius:99px; overflow:hidden; margin-top:14px;}
+  .bar > div{height:100%; background:var(--accent2); width:0; transition:width .3s;}
+  .meta{display:flex; justify-content:space-between; color:var(--muted); font-size:14px; margin-top:10px;}
+  #quizProgress{unicode-bidi:plaintext; direction:ltr;}
+  .big{font-size:44px; text-align:center; margin:8px 0;}
+  .center{text-align:center;}
+  .stat{display:inline-block; background:var(--card2); border-radius:12px; padding:10px 16px; margin:4px; font-size:14px;}
+  .stat b{color:var(--accent); font-size:18px; display:block;}
+  .snark{color:var(--muted); font-size:14px; text-align:center; margin-top:14px; font-style:italic;}
+  .hero{background:radial-gradient(circle at 50% 20%, rgba(245,179,1,.18), rgba(76,201,240,.07) 55%, transparent 75%); border-radius:16px; padding:10px 0 2px; text-align:center;}
+  .heroImg{height:240px; max-width:70%; object-fit:contain; filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));}
+  .streak{color:var(--accent); font-weight:700;}
+  .reviewBtn{background:linear-gradient(90deg,#2b3a5e,#24314f); color:var(--text); border:1px solid #3b4d7a;}
+  .hidden{display:none;}
+  .soundToggle{position:fixed; top:12px; left:12px; background:var(--card2); border:1px solid #33405e; color:var(--text); border-radius:99px; padding:8px 12px; font-size:14px; cursor:pointer; z-index:5;}
+</style>
+</head>
+<body>
+<button class="soundToggle" id="soundToggle">🔊 الصوت شغال</button>
+<div class="wrap">
+  <header>
+    <h1>Aymon<span class="dot">.</span></h1>
+    <div class="tag">أيمون — إنجليزي من غير زن، بس بزنّة خفيفة</div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="card">
+    <div class="hero"><img class="heroImg" src="ayman.png" alt="Ayman"></div>
+    <div class="center">
+      <p>يا أيمون، قال إنجليزي قال. تعالى نشوف.</p>
+      <p style="color:var(--muted); font-size:14px;">كلمات وجرامر، مستويات من السهل للصعب، وتقدّمك بيتسجل عندك.</p>
+    </div>
+    <div class="center" id="homeStats"></div>
+    <button class="btn btn-primary" id="startBtn">يلا نبدأ ▶</button>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels" class="card hidden">
+    <h3 style="margin-top:0;">اختار المستوى</h3>
+    <button class="btn reviewBtn" id="reviewBtn">مراجعة الغلطات</button>
+    <div class="levels" id="levelGrid"></div>
+    <button class="btn btn-ghost" id="resetBtn">مسح التقدم كله (لو جامد أوي)</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="meta"><span id="quizLevelName"></span><span id="quizProgress"></span></div>
+    <div class="bar"><div id="quizBar"></div></div>
+    <div class="qtext" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn btn-primary hidden" id="nextBtn">اللي بعده ◀</button>
+    <button class="btn btn-ghost" id="quitBtn">خروج للمستويات</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card hidden">
+    <div class="big" id="resultEmoji">🏆</div>
+    <h3 class="center" id="resultTitle"></h3>
+    <div class="center" id="resultStats"></div>
+    <div class="snark" id="resultSnark"></div>
+    <button class="btn btn-primary" id="resultNextBtn">كمّل ◀</button>
+    <button class="btn btn-ghost" id="resultHomeBtn">المستويات</button>
+  </section>
+</div>
+
+<audio id="sWelcome" src="welcome.mp3" preload="auto"></audio>
+<audio id="sCorrect" src="correct.mp3" preload="auto"></audio>
+<audio id="sWrong" src="wrong.mp3" preload="auto"></audio>
+<audio id="sLevelup" src="levelup.mp3" preload="auto"></audio>
+
+<script>
+"use strict";
+const PASS_SCORE = 8; // out of 12 to unlock next
+
+const VOCAB = {
+ 1:[
+  ["apple","تفاحة",["موز","برتقال","عنب"]],
+  ["water","ماء",["نار","هوا","تراب"]],
+  ["book","كتاب",["كرسي","باب","قلم جاف"]],
+  ["house","بيت",["شارع","عربية","كوبري"]],
+  ["sun","شمس",["قمر","نجمة","سحابة"]],
+  ["cat","قطة",["كلب","فار","عصفورة"]],
+  ["dog","كلب",["قطة","حصان","قرد"]],
+  ["bread","عيش",["رز","جبنة","سكر"]],
+  ["milk","لبن",["عصير","شاي","قهوة"]],
+  ["chair","كرسي",["ترابيزة","سرير","دولاب"]],
+  ["friend","صديق",["عدو","جار غريب","مدير"]],
+  ["school","مدرسة",["مستشفى","سينما","سوق"]],
+  ["rain","مطر",["ثلج","رياح","رمل"]],
+  ["hand","إيد",["رجل","ودن","عين"]],
+  ["money","فلوس",["دهب خالص","ورق","محفظة"]]
+ ],
+ 2:[
+  ["journey","رحلة",["مشوار قصير","حفلة","إجازة مرضية"]],
+  ["honest","صادق / أمين",["كداب","كسول","عصبي"]],
+  ["brave","شجاع",["جبان","مغرور","هادي"]],
+  ["weather","الطقس",["المناخ السياسي","الأكل","الزحمة"]],
+  ["neighbor","جار",["زميل شغل","صاحب محل","غريب"]],
+  ["cheap","رخيص",["غالي","مستعمل","تقيل"]],
+  ["expensive","غالي",["رخيص","بلاش","مستورد رديء"]],
+  ["noisy","صوته عالي / مزعج",["هادي","نظيف","بطيء"]],
+  ["quiet","هادي",["مزعج","سريع","واسع"]],
+  ["delicious","لذيذ",["ممسوح","مالح أوي","بايظ"]],
+  ["borrow","يستعير",["يشتري","يسرق","يرجّع"]],
+  ["decide","يقرر",["يتردد","ينسى","يتأخر"]],
+  ["hungry","جعان",["عطشان","زهقان","مبسوط"]],
+  ["quickly","بسرعة",["ببطء","أبدًا","بهدوء"]],
+  ["laugh","يضحك",["يعيط","يصرخ","يغني"]]
+ ],
+ 3:[
+  ["achieve","يحقق / ينجز",["يفشل","يؤجل","يتجاهل"]],
+  ["responsibility","مسؤولية",["مصيبة","هواية","ترفيه"]],
+  ["convenient","مناسب / مريح",["معقد","بعيد","مستحيل"]],
+  ["improve","يتحسّن / يطوّر",["يتدهور","يثبت مكانه","يختفي"]],
+  ["knowledge","معرفة",["جهل","تخمين","حظ"]],
+  ["opportunity","فرصة",["عقبة","خسارة","صدفة وحشة"]],
+  ["behavior","سلوك",["مظهر","راتب","عنوان"]],
+  ["disappointed","محبط / خاب ظنه",["مبسوط أوي","متحمس","فخور"]],
+  ["ancient","قديم جدًا / أثري",["حديث","مؤقت","مستقبلي"]],
+  ["frequently","كتير / بشكل متكرر",["نادرًا","أبدًا","مرة واحدة"]],
+  ["although","بالرغم من",["بسبب","قبل ما","طالما"]],
+  ["environment","البيئة",["الميزانية","الشقة","الحكومة"]],
+  ["reliable","يعتمد عليه",["مش مضمون","مغرور","سريع الغضب"]],
+  ["refund","استرجاع فلوس",["خصم","فاتورة","رشوة"]],
+  ["struggle","يكافح / يتعب في حاجة",["يستريح","ينجح بسهولة","يتجاهل"]]
+ ],
+ 4:[
+  ["give up","يستسلم / يبطّل حاجة",["يكسب","يساعد","يأجّل"]],
+  ["look forward to","مستني حاجة بفارغ الصبر",["خايف من","ندمان على","مش مهتم بـ"]],
+  ["run out of","تخلص منه حاجة",["يجري ورا","يكتّر من","يرمي"]],
+  ["put off","يأجّل",["يقدّم","يلغي نهائي","ينفّذ فورًا"]],
+  ["come across","يصادف / يلاقي بالصدفة",["يعبر الشارع","يتجنب","يبحث بجد"]],
+  ["get along with","يتفاهم مع / يكون على وفاق",["يتخانق مع","يتجاهل","يقلّد"]],
+  ["figure out","يفهم / يطلّع الحل",["يلخبط","ينسى","يتجاهل"]],
+  ["take care of","يهتم بـ / يعتني بـ",["يؤذي","يستغل","يبعد عن"]],
+  ["look up to","يحترم ويقدّر",["يحتقر","يغير من","يشك في"]],
+  ["break down","يتعطّل / ينهار",["يتحسّن","يتحرك بسرعة","يختفي"]],
+  ["turn out","يتضح إن / النتيجة تطلع",["يختفي","يفشل مؤكد","يبدأ"]],
+  ["bring up","يربّي / يفتح موضوع",["يسكت عن","يهدم","ينزل"]],
+  ["carry on","يكمّل / يستمر",["يوقف","يرجع للورا","يبدأ من جديد"]],
+  ["set up","يأسّس / يجهّز",["يهدم","يبيع","يستأجر"]],
+  ["work out","يتمرّن / يتلاقي حل",["يكسل","يمرض","يشتغل أوفر تايم"]]
+ ]
+};
+
+const GRAMMAR = {
+ 1:[
+  ["She ___ to school every day.",["goes","go","going","went"],"goes"],
+  ["I ___ a student.",["am","is","are","be"],"am"],
+  ["They ___ playing football now.",["are","is","am","was"],"are"],
+  ["___ apple a day keeps the doctor away.",["An","A","The","No article"],"An"],
+  ["He lives ___ Cairo.",["in","on","at","from"],"in"],
+  ["The meeting is ___ Monday.",["on","in","at","to"],"on"],
+  ["I was born ___ 1992.",["in","on","at","since"],"in"],
+  ["There ___ two chairs in the room.",["are","is","am","be"],"are"],
+  ["Yesterday, I ___ TV all evening.",["watched","watch","watching","watches"],"watched"],
+  ["This is ___ umbrella. It's mine.",["an","a","the","—"],"an"],
+  ["We ___ coffee every morning.",["drink","drinks","drank","drinking"],"drink"],
+  ["___ you like tea?",["Do","Does","Is","Are"],"Do"],
+  ["She ___ coffee. She prefers tea.",["doesn't drink","don't drink","not drinks","isn't drink"],"doesn't drink"],
+  ["___ they play tennis on Fridays?",["Do","Does","Are","Is"],"Do"],
+  ["My bag is ___ the table.",["under","between","on top of","behind of"],"under"]
+ ],
+ 2:[
+  ["I ___ him at the market yesterday.",["saw","see","seen","seeing"],"saw"],
+  ["Look! It ___ raining.",["is","are","was","be"],"is"],
+  ["She has lived here ___ 2015.",["since","for","from","at"],"since"],
+  ["I've known him ___ ten years.",["for","since","at","in"],"for"],
+  ["This exam was ___ than the last one.",["easier","easy","easiest","more easy"],"easier"],
+  ["He's the ___ player in the team.",["best","better","good","most good"],"best"],
+  ["We arrived ___ the airport at 6.",["at","in","on","to"],"at"],
+  ["They ___ already eaten when I came.",["had","have","has","having"],"had"],
+  ["I ___ my keys. I can't find them.",["lost","lose","losing","loses"],"lost"],
+  ["She is good ___ cooking.",["at","in","on","for"],"at"],
+  ["We went to bed ___ midnight.",["at","in","on","by"],"at"],
+  ["He ___ TV when I called him.",["was watching","is watching","watches","watch"],"was watching"],
+  ["I'm looking forward ___ you.",["to seeing","to see","for seeing","seeing"],"to seeing"],
+  ["She didn't ___ to the party last night.",["go","went","going","goes"],"go"],
+  ["There isn't ___ milk in the fridge.",["much","many","a few","several"],"much"]
+ ],
+ 3:[
+  ["I have ___ finished my homework.",["already","yet","since","ever"],"already"],
+  ["Have you ___ been to London?",["ever","already","yet","since"],"ever"],
+  ["If it rains, we ___ at home.",["will stay","would stay","stayed","stay"],"will stay"],
+  ["If I ___ rich, I would travel the world.",["were","am","was be","will be"],"were"],
+  ["The letter ___ written by Ahmed.",["was","is been","has","did"],"was"],
+  ["She's lived here ___ she was a child.",["since","for","from","until"],"since"],
+  ["This is the man ___ helped me.",["who","which","whose","whom"],"who"],
+  ["I don't have ___ money left.",["any","some","many","few"],"any"],
+  ["He suggested ___ to the new restaurant.",["going","to go","go","went"],"going"],
+  ["By next year, I ___ my studies.",["will have finished","finish","finished","am finishing"],"will have finished"],
+  ["Neither the students ___ the teacher was ready.",["nor","or","and","but"],"nor"],
+  ["You ___ smoke here. It's forbidden.",["mustn't","don't have to","needn't","wouldn't"],"mustn't"],
+  ["I wish I ___ taller.",["were","am","will be","have been"],"were"],
+  ["The report must ___ by Friday.",["be finished","finish","finished","finishing"],"be finished"],
+  ["Hardly ___ I arrived when the phone rang.",["had","have","did","was"],"had"]
+ ],
+ 4:[
+  ["If I had known, I ___ earlier.",["would have come","would come","will come","came"],"would have come"],
+  ["She said she ___ busy that day.",["was","is","will be","has been"],"was"],
+  ["He asked me where ___ .",["I lived","did I live","do I live","I live"],"I lived"],
+  ["Not only ___ late, but he also forgot the files.",["he was","was he","he is","he had"],"was he"],
+  ["I'd rather you ___ here tomorrow.",["came","come","will come","to come"],"came"],
+  ["By the time we arrived, the film ___ .",["had started","has started","starts","is starting"],"had started"],
+  ["She's used to ___ early.",["waking up","wake up","woke up","wakes up"],"waking up"],
+  ["Neither of the answers ___ correct.",["was","were","are","have been"],"was"],
+  ["He denied ___ the money.",["taking","to take","took","take"],"taking"],
+  ["The house ___ built in 1950.",["was","has been","is","had"],"was"],
+  ["No sooner had she left ___ it started to rain.",["than","when","then","that"],"than"],
+  ["It's high time we ___ home.",["went","go","will go","are going"],"went"],
+  ["He speaks English as if he ___ a native.",["were","is","was being","has been"],"were"],
+  ["Despite ___ tired, she kept working.",["being","be","been","was"],"being"],
+  ["You'd better ___ late again.",["not be","not to be","don't be","not being"],"not be"]
+ ]
+};
+
+const LEVELS = [
+ {id:"v1", name:"كلمات — سهل", sub:"أساسيات أي حد", type:"vocab", data:VOCAB[1]},
+ {id:"g1", name:"جرامر — سهل", sub:"am/is/are وحاجات كده", type:"grammar", data:GRAMMAR[1]},
+ {id:"v2", name:"كلمات — متوسط", sub:"تتباهى بيها قدام صحابك", type:"vocab", data:VOCAB[2]},
+ {id:"g2", name:"جرامر — متوسط", sub:"ماضي وحروف جر", type:"grammar", data:GRAMMAR[2]},
+ {id:"v3", name:"كلمات — صعب", sub:"للناس اللي فاهمة", type:"vocab", data:VOCAB[3]},
+ {id:"g3", name:"جرامر — صعب", sub:"الجمل اللي بتكسّر دماغ", type:"grammar", data:GRAMMAR[3]},
+ {id:"v4", name:"كلمات — جامد", sub:"phrasal verbs بقى وكلام الكبار", type:"vocab", data:VOCAB[4]},
+ {id:"g4", name:"جرامر — جامد", sub:"لو عدّيت ده يبقى إنت خلاص", type:"grammar", data:GRAMMAR[4]}
+];
+
+const SNARK_GOOD = ["برافو يا أيمون 👏","ماشي يا وحش","أيوه كده، إنجليزي ولا بلاش","عاش. واحد كده يتدرّب في لندن"];
+const SNARK_BAD = ["لأ يا أيمون.. ركّز شوية 😏","إيه ده؟ ده حتى القطة عارفاه","غلط. خد نفس وحاول تفتكر","هممم.. مش النهارده"];
+const SNARK_PASS = "خلصت المستوى؟ ماشي يا بطل. اللي جاي أصعب، متتدلعش.";
+const SNARK_FAIL = "لسه بدري يا صاحبي. جرّب تاني، المواد دي مش هتهرب.";
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("aymon_v1")) || {}; }catch(e){ return {}; } },
+  set(s){ localStorage.setItem("aymon_v1", JSON.stringify(s)); }
+};
+let state = Object.assign({best:{}, unlocked:1, totalCorrect:0, totalAnswered:0, sound:true, mistakes:[], streak:{count:0,last:null}}, store.get());
+state.mistakes = state.mistakes || []; state.streak = state.streak || {count:0,last:null};
+
+const snd = {welcome:$("sWelcome"), correct:$("sCorrect"), wrong:$("sWrong"), levelup:$("sLevelup")};
+function play(name){
+  if(!state.sound) return;
+  const a = snd[name]; if(!a) return;
+  try{ a.currentTime = 0; const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
+
+let quiz = null;
+
+function show(id){
+  ["home","levels","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s!==id));
+}
+function save(){ store.set({best:state.best, unlocked:state.unlocked, totalCorrect:state.totalCorrect, totalAnswered:state.totalAnswered, sound:state.sound, mistakes:state.mistakes, streak:state.streak}); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function markPlayed(){
+  const t = todayStr();
+  if(state.streak.last === t) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const ys = y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  state.streak.count = (state.streak.last === ys) ? state.streak.count+1 : 1;
+  state.streak.last = t;
+}
+function addMistake(q){ if(!state.mistakes.some(m=>m.q===q.q)){ state.mistakes.push(q); if(state.mistakes.length>60) state.mistakes.shift(); } }
+function removeMistake(q){ state.mistakes = state.mistakes.filter(m=>m.q!==q.q); }
+
+function renderHome(){
+  const done = Object.keys(state.best).length;
+  $("homeStats").innerHTML =
+    `<span class="stat"><b>${done}/8</b>مستويات متحلولة</span>`+
+    `<span class="stat"><b>${state.totalCorrect}</b>إجابة صح</span>`+
+    `<span class="stat streak"><b>🔥 ${state.streak.count}</b>يوم ورا بعض</span>`+
+    (state.mistakes.length ? `<span class="stat"><b>${state.mistakes.length}</b>غلطة مستنية مراجعة</span>` : "");
+}
+function renderLevels(){
+  const rb = $("reviewBtn");
+  rb.textContent = state.mistakes.length ? `مراجعة الغلطات (${state.mistakes.length})` : "مراجعة الغلطات — مفيش غلطات، عاش";
+  rb.disabled = state.mistakes.length === 0;
+  const g = $("levelGrid"); g.innerHTML = "";
+  LEVELS.forEach((lv,i)=>{
+    const unlocked = i < state.unlocked;
+    const best = state.best[lv.id];
+    const div = document.createElement("div");
+    div.className = "lvl" + (unlocked ? "" : " locked");
+    div.innerHTML = `<div class="name">${lv.name}</div><div class="sub">${lv.sub}</div>
+      <div class="stars">${best!=null ? "⭐ "+best+"/"+lv.data.length : (unlocked?"":"🔒")}</div>`;
+    if(unlocked) div.onclick = ()=> startQuiz(lv);
+    g.appendChild(div);
+  });
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function startQuiz(lv){
+  quiz = {lv, mode:"level", i:0, score:0, qs: shuffle(lv.data.map(q => {
+    if(lv.type==="vocab"){
+      const opts = shuffle([q[1], ...q[2]]);
+      return {q:`إيه معنى كلمة <span class="en">${q[0]}</span> ؟`, opts, ans:q[1]};
+    } else {
+      const opts = shuffle([...q[1]]);
+      return {q:`<span class="en">${q[0]}</span>`, opts, ans:q[2]};
+    }
+  }))};
+  $("quizLevelName").textContent = lv.name;
+  show("quiz");
+  renderQ();
+}
+function startReview(){
+  if(!state.mistakes.length) return;
+  quiz = {lv:{id:"review", name:"مراجعة الغلطات", type:"review"}, mode:"review", i:0, score:0, qs: shuffle(state.mistakes.slice())};
+  $("quizLevelName").textContent = "مراجعة الغلطات";
+  show("quiz");
+  renderQ();
+}
+function renderQ(){
+  const q = quiz.qs[quiz.i];
+  $("qText").innerHTML = q.q;
+  $("feedback").textContent = "";
+  $("nextBtn").classList.add("hidden");
+  $("quizProgress").textContent = (quiz.i+1)+" / "+quiz.qs.length;
+  $("quizBar").style.width = (quiz.i/quiz.qs.length*100)+"%";
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach(o=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = o;
+    b.onclick = ()=> answer(b, o, q);
+    box.appendChild(b);
+  });
+}
+function answer(btn, chosen, q){
+  const ok = chosen === q.ans;
+  state.totalAnswered++; if(ok) state.totalCorrect++;
+  [...$("opts").children].forEach(b=>{
+    b.disabled = true;
+    if(b.textContent === q.ans) b.classList.add("correct");
+  });
+  if(!ok){ btn.classList.add("wrong"); if(quiz.mode==="level") addMistake(q); }
+  if(ok){ quiz.score++; play("correct"); if(quiz.mode==="review") removeMistake(q); }
+  else { play("wrong"); }
+  const f = $("feedback");
+  f.className = "feedback " + (ok ? "good" : "bad");
+  f.textContent = ok ? SNARK_GOOD[Math.floor(Math.random()*SNARK_GOOD.length)]
+                     : SNARK_BAD[Math.floor(Math.random()*SNARK_BAD.length)] + " — الصح: " + q.ans;
+  save();
+  $("nextBtn").classList.remove("hidden");
+}
+function nextQ(){
+  quiz.i++;
+  if(quiz.i < quiz.qs.length) renderQ();
+  else finishQuiz();
+}
+function finishQuiz(){
+  markPlayed();
+  const {lv, score, mode} = quiz;
+  const total = quiz.qs.length;
+  if(mode === "review"){
+    const left = state.mistakes.length;
+    save();
+    $("resultEmoji").textContent = left===0 ? "🏆" : "💪";
+    $("resultTitle").textContent = left===0 ? "نضّفت كل غلطاتك — محترم" : "مراجعة كويسة، كمّل";
+    $("resultStats").innerHTML = `<span class="stat"><b>${score}/${total}</b>صح في المراجعة</span>
+      <span class="stat"><b>${left}</b>غلطة فاضلة</span>`;
+    $("resultSnark").textContent = left===0 ? "شفت؟ لما بتركّز بتعرف. بلاش استهتار بقى." : "الغلطات دي هتفضل مستنياك. زي الضرائب كده.";
+    $("resultNextBtn").textContent = left>0 ? "كمّل المراجعة ◀" : "راجع المستويات";
+    $("resultNextBtn").onclick = ()=>{ if(state.mistakes.length) startReview(); else { renderLevels(); show("levels"); } };
+    if(left===0) play("levelup");
+    show("result");
+    quiz = null;
+    return;
+  }
+  const passed = score >= Math.ceil(total*0.67);
+  const idx = LEVELS.indexOf(lv);
+  state.best[lv.id] = Math.max(state.best[lv.id]||0, score);
+  if(passed && idx+1 < LEVELS.length) state.unlocked = Math.max(state.unlocked, idx+2);
+  save();
+  $("resultEmoji").textContent = passed ? "🏆" : "😅";
+  $("resultTitle").textContent = passed ? "المستوى خلص — عاش!" : "لسه محتاج شغل";
+  $("resultStats").innerHTML = `<span class="stat"><b>${score}/${total}</b>نتيجتك</span>
+    <span class="stat"><b>${state.best[lv.id]}/${total}</b>أحسن نتيجة</span>`;
+  $("resultSnark").textContent = passed ? SNARK_PASS : SNARK_FAIL;
+  $("resultNextBtn").textContent = passed && idx+1 < LEVELS.length ? "المستوى اللي بعده ◀" : "إعادة المستوى ↻";
+  $("resultNextBtn").onclick = ()=>{
+    if(passed && idx+1 < LEVELS.length) startQuiz(LEVELS[idx+1]);
+    else startQuiz(lv);
+  };
+  if(passed) play("levelup");
+  show("result");
+  quiz = null;
+}
+
+$("startBtn").onclick = ()=>{ play("welcome"); renderLevels(); show("levels"); };
+$("reviewBtn").onclick = startReview;
+$("quitBtn").onclick = ()=>{ quiz=null; renderLevels(); show("levels"); };
+$("nextBtn").onclick = nextQ;
+$("resultHomeBtn").onclick = ()=>{ renderLevels(); show("levels"); };
+$("resetBtn").onclick = ()=>{
+  if(confirm("متأكد إنك عايز تمسح كل تقدمك؟")){
+    state.best={}; state.unlocked=1; state.totalCorrect=0; state.totalAnswered=0; state.mistakes=[]; state.streak={count:0,last:null}; save();
+    renderLevels(); renderHome();
+  }
+};
+$("soundToggle").onclick = ()=>{
+  state.sound = !state.sound; save();
+  $("soundToggle").textContent = state.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
+};
+$("soundToggle").textContent = state.sound ? "🔊 الصوت شغال" : "🔇 الصوت مقفول";
+renderHome();
+</script>
+</body>
+</html>
